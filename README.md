@@ -2,46 +2,44 @@
 
 这是方舟令 ArkToken 的隐私政策静态页面，用于 Microsoft Store 提交。
 
-## 发布到 GitHub Pages
+## 公开地址
 
-1. 在 GitHub 新建一个 **Public** 仓库，例如 `arktoken-privacy`（不要初始化 README）。
-2. 在本目录执行：
+```
+https://findingsunduo.github.io/arktoken-privacy/
+```
+
+把这个 URL 填到 Partner Center 的 **Privacy policy URL**。
+
+## 发布方式
+
+- 仓库：`https://github.com/findingsunduo/arktoken-privacy`
+- 托管：GitHub Pages（`main` 分支根目录）
+- 页面：`index.html`，无外部依赖，支持深色模式
+
+首次发布步骤（已完成）：
 
 ```powershell
 cd "C:\Users\duosu\Opencode Project\arktoken-privacy"
 git init -b main
 git add .
 git commit -m "Add ArkToken privacy policy"
-git remote add origin https://github.com/<你的用户名>/arktoken-privacy.git
+git remote add origin https://github.com/findingsunduo/arktoken-privacy.git
 git push -u origin main
 ```
 
-3. GitHub 仓库 → **Settings → Pages**
-   - Source: **Deploy from a branch**
-   - Branch: **main**，目录 **/ (root)**
-   - Save
+然后在 GitHub 仓库 **Settings → Pages** 选择 **Deploy from a branch → main → / (root)**。
 
-4. 等待 1–2 分钟，访问：
+## 联系方式
+
+隐私问题通过 GitHub Issues：
 
 ```
-https://<你的用户名>.github.io/arktoken-privacy/
+https://github.com/findingsunduo/arktoken-privacy/issues
 ```
 
-把这个 URL 填到 Partner Center 的 **Privacy policy URL**。
-
-## 替换占位符
-
-`index.html` 里有两处 `{{SUPPORT_EMAIL}}`，替换成真实支持邮箱，例如：
-
-```html
-<a href="mailto:support@example.com">support@example.com</a>
-```
-
-建议使用专门的支持邮箱，不要用个人主邮箱。
+如果以后想改用专门的支持邮箱，替换 `index.html` 里两处联系方式，并在 Partner Center 同步更新 Support contact。
 
 ## 更新政策
-
-修改 `index.html` 后：
 
 ```powershell
 git add index.html
@@ -49,10 +47,4 @@ git commit -m "Update privacy policy"
 git push
 ```
 
-GitHub Pages 会自动重新发布。
-
-## 说明
-
-- 页面不依赖 JavaScript 或外部资源，离线也能看
-- 中英文在同一页，顶部有锚点切换
-- 支持系统深色模式
+GitHub Pages 会自动重新发布，通常 1–2 分钟生效。
